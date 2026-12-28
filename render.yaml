@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: telegram-join-manager
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: WELCOME_MESSAGE
+        value: "Hello {first_name}! Your join request for {chat_title} has been approved. Welcome!"
